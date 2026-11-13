@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
@@ -79,7 +79,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const Text('Hello, Chat TPG!'),
+            const Text('Hello, mbah favor njei!'),
             const Text('My first Flutter app'),
             Text('Counter: $_counter'),
           ],
