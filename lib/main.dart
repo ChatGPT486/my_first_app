@@ -1,5 +1,4 @@
-// EXERCISE 6: replace lib/main.dart with this (keeps ProfileCard, adds a list).
-// Replace the three items with your own.
+// EXERCISE 6: ListView.builder in a Scaffold with an AppBar (three own items)
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -20,11 +19,11 @@ class MyApp extends StatelessWidget {
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  // Your three own items: (name, role)
+  // Three own items: (name, description)
   final List<(String, String)> people = const [
-    ('Item one', 'Description one'),
-    ('Item two', 'Description two'),
-    ('Item three', 'Description three'),
+    ('StudySpark', 'AI education platform'),
+    ('SWAPPIT', 'Django REST API + React app'),
+    ('Pan-African Fabric Initiative', 'Landing page project'),
   ];
 
   @override
