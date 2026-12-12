@@ -1,6 +1,4 @@
-// EXERCISE 6: ListView.builder in a Scaffold with an AppBar (three own items)
 import 'package:flutter/material.dart';
-import 'overflow_demo.dart';
 
 void main() => runApp(const MyApp());
 
@@ -31,7 +29,11 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('My items')),
-      body: const OverflowDemo(),
+      body: ListView.builder(
+        itemCount: people.length,
+        itemBuilder: (context, i) =>
+            ProfileCard(name: people[i].$1, role: people[i].$2),
+      ),
     );
   }
 }
