@@ -30,4 +30,16 @@ Then Git gave me an error when I added the remote, because I typed the angle
 brackets from the example URL, and I also had moments where Git said there was
 nothing to commit because my changes were already saved in an earlier commit.
 Fixing these problems taught me to read error messages carefully and to check
-git status before committing.
+git status before committing. 
+
+## Exercise 8: Flutter inspector
+
+Widget selected: `Padding` (inside the first `ProfileCard`)
+
+- **Size:** 897.0 x 88.0 (width x height)
+- **Constraints:** `BoxConstraints(w=897.0, 0.0<=h<=Infinity)`
+- **Padding:** `EdgeInsets.all(16.0)`
+
+The width is fixed at 897 by the parent (the `ListView`), but the height is not limited, so the widget takes the 88 px it needs: the 56 px avatar plus 16 px of padding above and below.
+
+Screenshot: `docs/inspector_constraints.png`
