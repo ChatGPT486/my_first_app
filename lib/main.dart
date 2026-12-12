@@ -1,4 +1,5 @@
-// EXERCISE 5: put this in lib/main.dart (type the ProfileCard yourself).
+// EXERCISE 6: replace lib/main.dart with this (keeps ProfileCard, adds a list).
+// Replace the three items with your own.
 import 'package:flutter/material.dart';
 
 void main() => runApp(const MyApp());
@@ -10,12 +11,30 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'My First App',
-      // Change the seed colour here (e.g. Colors.deepOrange) and hot reload
-      theme: ThemeData(colorSchemeSeed: const Color.fromARGB(255, 3, 26, 156), useMaterial3: true),
-      home: const Scaffold(
-        body: Center(
-          child: ProfileCard(name: 'Tabi Paul', role: 'Student at ICTU'),
-        ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  // Your three own items: (name, role)
+  final List<(String, String)> people = const [
+    ('Item one', 'Description one'),
+    ('Item two', 'Description two'),
+    ('Item three', 'Description three'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My items')),
+      body: ListView.builder(
+        itemCount: people.length,
+        itemBuilder: (context, i) =>
+            ProfileCard(name: people[i].$1, role: people[i].$2),
       ),
     );
   }
@@ -34,17 +53,17 @@ class ProfileCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
             CircleAvatar(radius: 28, child: Text(name[0])),
             const SizedBox(width: 16),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: Theme.of(context).textTheme.titleMedium),
-                Text(role),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name, style: Theme.of(context).textTheme.titleMedium),
+                  Text(role),
+                ],
+              ),
             ),
           ],
         ),
